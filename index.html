@@ -105,6 +105,22 @@
       color: #333;
     }
 
+    .squad-list {
+      max-width: 640px;
+      margin: 14px auto 0;
+      text-align: left;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 24px;
+      list-style: none;
+      font-size: 0.95rem;
+      color: #333;
+    }
+    .squad-list li {
+      padding: 4px 0;
+      border-bottom: 1px solid #eee;
+    }
+
     .seasons-table {
       margin: 30px auto 0;
       max-width: 780px;
@@ -137,7 +153,6 @@
       font-style: italic;
     }
 
-    /* Honours block */
     .honours {
       max-width: 720px;
       margin: 30px auto 0;
@@ -171,6 +186,7 @@
     [dir="rtl"] .site-header { flex-direction: row-reverse; }
     [dir="rtl"] .seasons-table { text-align: right; }
     [dir="rtl"] .overview-info { text-align: right; }
+    [dir="rtl"] .squad-list { text-align: right; }
     [dir="rtl"] .honours { text-align: right; }
     [dir="rtl"] .honour-card { border-left: none; border-right: 4px solid #c9a227; }
   </style>
@@ -216,6 +232,29 @@
 
         <dt data-i18n="ovCity">City</dt>
         <dd data-i18n="ovCityValue">Hashemiya, Zarqa, Jordan</dd>
+
+        <dt data-i18n="ovSquad">Current Squad</dt>
+        <dd>
+          <ul class="squad-list">
+            <li>Ahmed Abdel Afaneh</li>
+            <li>Ahmed Mohammed Al-Mahshi</li>
+            <li>Osama Salah Taher Abu Ghannam</li>
+            <li>Ahmed Nidal Hamidan Al-Habarna</li>
+            <li>Osama Fahmawi</li>
+            <li>Tamim Ibrahim Ghaidan</li>
+            <li>Khaled Abu Aqouleh</li>
+            <li>Khaled Zaid Khaled Al-Zyoud</li>
+            <li>Khaldoun Al-Khazam</li>
+            <li>Sharif Ali Al-Nawaisheh</li>
+            <li>Oday Samir Abdelhamid Zahran</li>
+            <li>Qais Mohammed Shabib</li>
+            <li>Laith Mashhour Al-Haifa</li>
+            <li>Mujahid Ahmed Al-Zawahra</li>
+            <li>Zaki Abu Layla</li>
+            <li>Tariq Nabil</li>
+            <li>Ahmed Jamal Al-Abadi</li>
+          </ul>
+        </dd>
       </dl>
     </section>
 
@@ -335,6 +374,7 @@
         ovLeague: "Current League",
         ovCity: "City",
         ovCityValue: "Hashemiya, Zarqa, Jordan",
+        ovSquad: "Current Squad",
         prevSeasonsTitle: "Previous Seasons",
         colSeason: "Season",
         colLeague: "League",
@@ -365,6 +405,7 @@
         ovLeague: "الدوري الحالي",
         ovCity: "المدينة",
         ovCityValue: "الهاشمية، الزرقاء، الأردن",
+        ovSquad: "الفريق الحالي",
         prevSeasonsTitle: "المواسم السابقة",
         colSeason: "الموسم",
         colLeague: "الدوري",
