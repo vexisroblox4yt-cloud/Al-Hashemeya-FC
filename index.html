@@ -105,20 +105,29 @@
       color: #333;
     }
 
+    /* Squad list — card-style separation */
     .squad-list {
       max-width: 640px;
       margin: 14px auto 0;
-      text-align: left;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 6px 24px;
+      gap: 10px;
       list-style: none;
-      font-size: 0.95rem;
-      color: #333;
+      padding: 0;
     }
     .squad-list li {
-      padding: 4px 0;
-      border-bottom: 1px solid #eee;
+      background: #f7f9f8;
+      border: 1px solid #e0e6e3;
+      border-left: 3px solid #0b3d2e;
+      border-radius: 6px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      color: #222;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .squad-list li:hover {
+      background: #eef3f1;
+      border-color: #0b3d2e;
     }
 
     .seasons-table {
@@ -186,9 +195,9 @@
     [dir="rtl"] .site-header { flex-direction: row-reverse; }
     [dir="rtl"] .seasons-table { text-align: right; }
     [dir="rtl"] .overview-info { text-align: right; }
-    [dir="rtl"] .squad-list { text-align: right; }
     [dir="rtl"] .honours { text-align: right; }
     [dir="rtl"] .honour-card { border-left: none; border-right: 4px solid #c9a227; }
+    [dir="rtl"] .squad-list li { border-left: 1px solid #e0e6e3; border-right: 3px solid #0b3d2e; }
   </style>
 </head>
 <body>
