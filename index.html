@@ -7,31 +7,33 @@
 
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: Arial, sans-serif; }
+    body { font-family: Arial, sans-serif; background: #f9f9f9; }
 
     .site-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 12px 20px;
-      background: #0b3d2e;
-      color: #fff;
+      background: #111; /* Black */
+      color: #FFD700; /* Yellow text */
       position: relative;
       z-index: 100;
+      border-bottom: 3px solid #FFD700; /* Yellow accent */
     }
     .brand { font-weight: 700; font-size: 1.1rem; }
     .header-right { display: flex; align-items: center; gap: 10px; }
 
     .lang-btn {
       background: transparent;
-      color: #fff;
-      border: 1px solid rgba(255,255,255,0.6);
+      color: #FFD700;
+      border: 1px solid #FFD700;
       padding: 6px 14px;
       border-radius: 6px;
       cursor: pointer;
       font-size: 0.95rem;
+      transition: all 0.2s;
     }
-    .lang-btn:hover { background: rgba(255,255,255,0.15); }
+    .lang-btn:hover { background: #FFD700; color: #111; }
 
     .hamburger {
       background: transparent;
@@ -46,7 +48,7 @@
       display: block;
       width: 24px;
       height: 3px;
-      background: #fff;
+      background: #FFD700;
       border-radius: 2px;
     }
 
@@ -56,12 +58,13 @@
       left: 0;
       width: 260px;
       height: 100%;
-      background: #0b3d2e;
+      background: #111;
       color: #fff;
       padding: 80px 0 20px;
       transform: translateX(-100%);
       transition: transform 0.3s ease;
       z-index: 90;
+      border-right: 2px solid #FFD700;
     }
     .sidebar.open { transform: translateX(0); }
 
@@ -71,15 +74,16 @@
       color: #fff;
       text-decoration: none;
       font-size: 1rem;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
+      border-bottom: 1px solid rgba(255, 215, 0, 0.1);
       cursor: pointer;
+      transition: background 0.2s, color 0.2s;
     }
-    .sidebar a:hover { background: rgba(255,255,255,0.1); }
+    .sidebar a:hover { background: rgba(255, 215, 0, 0.1); color: #FFD700; }
 
     .overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.4);
+      background: rgba(0,0,0,0.6);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.3s;
@@ -87,7 +91,7 @@
     }
     .overlay.show { opacity: 1; pointer-events: auto; }
 
-    .content { padding: 40px 20px; text-align: center; }
+    .content { padding: 40px 20px; text-align: center; color: #222; }
 
     .overview-info {
       max-width: 640px;
@@ -97,13 +101,12 @@
     }
     .overview-info dt {
       font-weight: 700;
-      color: #0b3d2e;
+      color: #111;
       margin-top: 14px;
+      border-left: 4px solid #FFD700;
+      padding-left: 10px;
     }
-    .overview-info dd {
-      margin-left: 0;
-      color: #333;
-    }
+    .overview-info dd { margin-left: 0; color: #333; }
 
     .squad-list {
       max-width: 640px;
@@ -115,18 +118,19 @@
       padding: 0;
     }
     .squad-list li {
-      background: #f7f9f8;
-      border: 1px solid #e0e6e3;
-      border-left: 3px solid #0b3d2e;
+      background: #fff;
+      border: 1px solid #ddd;
+      border-left: 4px solid #FFD700;
       border-radius: 6px;
       padding: 10px 14px;
       font-size: 0.9rem;
       color: #222;
-      transition: background 0.2s ease, border-color 0.2s ease;
+      transition: background 0.2s, border-color 0.2s;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
     }
     .squad-list li:hover {
-      background: #eef3f1;
-      border-color: #0b3d2e;
+      background: #fffdf0;
+      border-color: #FFD700;
     }
 
     .seasons-table {
@@ -136,30 +140,23 @@
       border-collapse: collapse;
       text-align: left;
       font-size: 0.9rem;
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
     }
     .seasons-table th,
     .seasons-table td {
       padding: 10px 12px;
-      border-bottom: 1px solid #ddd;
+      border-bottom: 1px solid #eee;
       vertical-align: top;
     }
     .seasons-table th {
-      background: #0b3d2e;
-      color: #fff;
+      background: #111;
+      color: #FFD700;
       font-weight: 600;
     }
-    .seasons-table tr:nth-child(even) td {
-      background: #f5f5f5;
-    }
-    .seasons-table td.playoff-cell {
-      font-size: 0.85rem;
-      color: #444;
-    }
-    .seasons-table td.cancelled-cell {
-      font-size: 0.85rem;
-      color: #a33;
-      font-style: italic;
-    }
+    .seasons-table tr:nth-child(even) td { background: #fcfcfc; }
+    .seasons-table td.playoff-cell { font-size: 0.85rem; color: #444; }
+    .seasons-table td.cancelled-cell { font-size: 0.85rem; color: #a33; font-style: italic; }
 
     .honours {
       max-width: 720px;
@@ -167,36 +164,31 @@
       text-align: left;
     }
     .honour-card {
-      background: #f5f5f5;
-      border-left: 4px solid #c9a227;
-      padding: 14px 16px;
+      background: #fff;
+      border-left: 5px solid #FFD700;
+      padding: 16px 18px;
       margin-bottom: 14px;
       border-radius: 4px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
     }
     .honour-title {
       font-weight: 700;
       font-size: 1rem;
-      color: #0b3d2e;
+      color: #111;
       margin-bottom: 6px;
     }
-    .honour-detail {
-      font-size: 0.9rem;
-      color: #444;
-      line-height: 1.7;
-    }
+    .honour-detail { font-size: 0.9rem; color: #444; line-height: 1.7; }
 
-    [dir="rtl"] .sidebar {
-      left: auto;
-      right: 0;
-      transform: translateX(100%);
-    }
+    /* RTL Support */
+    [dir="rtl"] .sidebar { left: auto; right: 0; transform: translateX(100%); border-right: none; border-left: 2px solid #FFD700; }
     [dir="rtl"] .sidebar.open { transform: translateX(0); }
     [dir="rtl"] .site-header { flex-direction: row-reverse; }
     [dir="rtl"] .seasons-table { text-align: right; }
     [dir="rtl"] .overview-info { text-align: right; }
+    [dir="rtl"] .overview-info dt { border-left: none; border-right: 4px solid #FFD700; padding-left: 0; padding-right: 10px; }
     [dir="rtl"] .honours { text-align: right; }
-    [dir="rtl"] .honour-card { border-left: none; border-right: 4px solid #c9a227; }
-    [dir="rtl"] .squad-list li { border-left: 1px solid #e0e6e3; border-right: 3px solid #0b3d2e; }
+    [dir="rtl"] .honour-card { border-left: none; border-right: 5px solid #FFD700; }
+    [dir="rtl"] .squad-list li { border-left: 1px solid #ddd; border-right: 4px solid #FFD700; }
   </style>
 </head>
 <body>
@@ -225,7 +217,7 @@
 
     <!-- OVERVIEW PAGE (visible by default) -->
     <section class="page" id="page-overview" style="display:block;">
-      <h1 data-i18n="menuOverview">Overview</h1>
+      <h1 data-i18n="menuOverview" style="color: #111;">Overview</h1>
       <p data-i18n="subtitle">Home of the club — Prince Mohammed Stadium, Zarqa</p>
 
       <dl class="overview-info">
@@ -268,7 +260,7 @@
 
     <!-- PREVIOUS SEASONS PAGE (hidden) -->
     <section class="page" id="page-previous" style="display:none;">
-      <h1 data-i18n="prevSeasonsTitle">Previous Seasons</h1>
+      <h1 data-i18n="prevSeasonsTitle" style="color: #111;">Previous Seasons</h1>
 
       <table class="seasons-table">
         <thead>
@@ -347,7 +339,7 @@
 
     <!-- HONOURS PAGE (hidden) -->
     <section class="page" id="page-honours" style="display:none;">
-      <h1 data-i18n="menuHonours">Honours</h1>
+      <h1 data-i18n="menuHonours" style="color: #111;">Honours</h1>
 
       <div class="honours">
         <div class="honour-card">
@@ -362,13 +354,13 @@
 
     <!-- SQUAD PAGE (hidden) -->
     <section class="page" id="page-squad" style="display:none;">
-      <h1 data-i18n="menuSquad">Squad</h1>
+      <h1 data-i18n="menuSquad" style="color: #111;">Squad</h1>
       <p data-i18n="comingSoon">Coming soon.</p>
     </section>
 
     <!-- FIXTURES PAGE (hidden) -->
     <section class="page" id="page-fixtures" style="display:none;">
-      <h1 data-i18n="menuFixtures">Fixtures</h1>
+      <h1 data-i18n="menuFixtures" style="color: #111;">Fixtures</h1>
       <p data-i18n="comingSoon">Coming soon.</p>
     </section>
 
